@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutzerklärung für FamilyTime</title>
+<meta name="robots" content="noindex">
+<style>
+/* Night-Blue-Tokens wie die App (ADR-014); dunkel zuerst, helle Variante fürs Lesen bei Tag. */
+:root {
+  --bg: #0A0C10; --surface: #171B22; --line: #2A303A; --ink: #F2F4F7; --muted: #8A93A3;
+  --accent: #7CC4FF; --link: #7CC4FF;
+  --f-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #F7F8FA; --surface: #FFFFFF; --line: #E2E5EA; --ink: #10141A; --muted: #5B6472;
+          --accent: #1B69AA; --link: #0B63B6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-text);
+       -webkit-text-size-adjust: 100%; }
+main { max-width: 760px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left)) 80px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 650;
+         font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+h1 { font: 700 clamp(2rem, 5vw, 2.8rem)/1.1 var(--f-display); letter-spacing: -.02em; margin: 18px 0 8px; }
+h2 { font: 650 1.35rem/1.3 var(--f-display); margin: 44px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+h3 { font: 650 1.05rem/1.4 var(--f-display); margin: 28px 0 6px; }
+p, li { color: var(--ink); }
+p:first-of-type { color: var(--muted); }
+ul { padding-left: 1.2em; }
+li { margin: 6px 0; }
+li::marker { color: var(--accent); }
+strong { font-weight: 650; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+code { font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); }
+.table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 4px 14px; }
+  td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .72rem;
+               text-transform: uppercase; letter-spacing: .06em; }
+}
+footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="../">FamilyTime</a>
+<h1 id="datenschutzerkl-rung-f-r-familytime">Datenschutzerklärung für FamilyTime</h1>
+<p>Stand: 2. Dezember 2026</p>
+<p>FamilyTime ist eine iPhone-App, mit der Kinder und Jugendliche zusätzliche Bildschirmzeit verdienen, indem sie freiwillig Aufgaben im Haushalt übernehmen. Diese Erklärung beschreibt, welche Daten die App verarbeitet, wo sie gespeichert werden und welche Rechte Sie haben.</p>
+<p><strong>Kurz gesagt:</strong> FamilyTime hat keinen eigenen Server. Alle Daten bleiben auf den Geräten Ihrer Familie und in der iCloud Ihrer Familie. Wir als Anbieter sehen keine Namen, Fotos, Wege oder Aktivitäten. Es gibt kein Konto, keine Werbung, kein Tracking und keine Analyse-Dienste.</p>
+<h2 id="1-verantwortlicher">1. Verantwortlicher</h2>
+<p>Danijel Trajkovic, Schweiz<br>E-Mail: <a href="mailto:familytime.app@icloud.com">familytime.app@icloud.com</a></p>
+<h2 id="2-f-r-wen-diese-erkl-rung-gilt">2. Für wen diese Erklärung gilt</h2>
+<p>FamilyTime wird von Eltern eingerichtet und von ihren Kindern genutzt. Eltern legen die Familie an, fügen Kinder hinzu und koppeln deren iPhones. Kinder nutzen die App erst, nachdem ein Elternteil ihr Gerät mit der Familie verbunden hat. Wir richten uns mit dieser Erklärung deshalb in erster Linie an die Eltern. Sie entscheiden, ob und wie ihre Kinder FamilyTime nutzen.</p>
+<h2 id="3-welche-daten-familytime-verarbeitet">3. Welche Daten FamilyTime verarbeitet</h2>
+<div class="table"><table><thead><tr><th>Daten</th><th>Wozu</th><th>Wo gespeichert</th><th>Wie lange</th></tr></thead><tbody><tr><td data-label="Daten"><strong>Vornamen, Rolle (Elternteil/Kind) und Farbe</strong> der Familienmitglieder</td><td data-label="Wozu">Anzeige in der App</td><td data-label="Wo gespeichert">Geräte der Familie, iCloud der Familie</td><td data-label="Wie lange">bis Sie das Mitglied entfernen oder die Daten löschen (Ziffer 7)</td></tr><tr><td data-label="Daten"><strong>Aufgaben</strong> (Titel, Belohnung, Erledigungszeit, Wiederholung)</td><td data-label="Wozu">Aufgabenpool der Familie</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange">bis Sie die Aufgabe oder die Daten löschen</td></tr><tr><td data-label="Daten"><strong>Übernahmen und Verlauf</strong> (wer hat wann welche Aufgabe übernommen, erledigt oder beanstandet)</td><td data-label="Wozu">Belohnung und Verlauf für Kind und Eltern</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange">bis Sie die Daten löschen</td></tr><tr><td data-label="Daten"><strong>Zeitguthaben</strong>: Buchungen von Basiszeit, Belohnungen, Bonuszeit und genutzter Zeit</td><td data-label="Wozu">Berechnung der verfügbaren Bildschirmzeit</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange">bis Sie die Daten löschen</td></tr><tr><td data-label="Daten"><strong>Nachweisfotos</strong> (Vorher/Nachher)</td><td data-label="Wozu">Nachweis einer erledigten Aufgabe</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange"><strong>7 Tage</strong>, danach automatisch auf allen Geräten und in iCloud gelöscht</td></tr><tr><td data-label="Daten"><strong>Route</strong> (Standortverlauf)</td><td data-label="Wozu">Nachweis bei Aufgaben, für die Eltern „Route“ gewählt haben, z. B. Hund ausführen</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange"><strong>7 Tage</strong>, danach automatisch gelöscht</td></tr><tr><td data-label="Daten"><strong>Gerätestatus des Kindes</strong>: ob die Bildschirmzeit-Berechtigung erteilt ist und wie viele Freizeit-Apps gewählt sind</td><td data-label="Wozu">Hinweis an die Eltern, ob die Einrichtung vollständig ist</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange">solange das Gerät gekoppelt ist</td></tr><tr><td data-label="Daten"><strong>Pseudonyme iCloud-Kennung</strong> eines gekoppelten Geräts</td><td data-label="Wozu">Zuordnung eines iPhones zu einem Familienmitglied</td><td data-label="Wo gespeichert">Geräte, iCloud</td><td data-label="Wie lange">bis das Mitglied entfernt wird</td></tr><tr><td data-label="Daten"><strong>Einmalcodes und Kopplungs-Einladungen</strong></td><td data-label="Wozu">Kopplung von Geräten, Freigabe des Eltern-Bereichs auf dem Kindergerät</td><td data-label="Wo gespeichert">Geräte, iCloud (Code nur als gesalzener Hash)</td><td data-label="Wie lange">höchstens 10 Minuten bzw. bis zur Einlösung</td></tr></tbody></table></div>
+<p>Die pseudonyme iCloud-Kennung ist eine von Apple vergebene, zufällige Kennung pro App. Sie enthält weder Ihre E-Mail-Adresse noch Ihren Namen, und FamilyTime kann daraus nicht ableiten, wer Sie sind.</p>
+<h3 id="fotos-und-kamera">Fotos und Kamera</h3>
+<p>Nachweisfotos werden ausschliesslich mit der Kamera in der App aufgenommen. FamilyTime greift nicht auf Ihre Fotomediathek zu. Die Kamera wird nur verwendet, wenn das Kind aktiv ein Nachweisfoto aufnimmt.</p>
+<h3 id="standort-route">Standort (Route)</h3>
+<p>Der Standort wird <strong>nur</strong> erfasst, wenn Eltern eine Aufgabe ausdrücklich mit dem Nachweis „Route“ versehen haben und das Kind diese Aufgabe übernimmt. Das Kind sieht vor der Übernahme und während der Aufgabe, dass sein Weg aufgezeichnet wird. Die Aufzeichnung endet mit der Erledigungszeit der Aufgabe, spätestens wenn das Kind die Aufgabe als erledigt meldet. Ausserhalb solcher Aufgaben erfasst FamilyTime keinen Standort.</p>
+<h3 id="bildschirmzeit-screen-time">Bildschirmzeit (Screen Time)</h3>
+<p>FamilyTime nutzt Apples Bildschirmzeit-Schnittstellen (Family Controls, Managed Settings, Device Activity), um ausgewählte Freizeit-Apps einzuschränken und freizugeben. Dabei gilt:</p>
+<ul><li>Welche Apps ausgewählt sind, speichert iOS nur als verschlüsselte, nicht lesbare Kennungen <strong>auf dem Gerät des Kindes</strong>. FamilyTime kennt die Namen dieser Apps nicht und überträgt sie nicht.</li><li>FamilyTime erfährt von iOS nur, dass eine bestimmte Nutzungsdauer erreicht wurde (in Schritten von 5 Minuten), nicht welche App wie lange genutzt wurde und nicht, was darin getan wurde.</li><li>Die gebuchte Nutzungszeit erscheint im Zeitguthaben (siehe Tabelle).</li></ul>
+<h3 id="mitteilungen">Mitteilungen</h3>
+<p>Mitteilungen, z. B. „Aufgabe erledigt“ auf dem iPhone der Eltern, erzeugt die App auf dem Gerät selbst aus den synchronisierten Familiendaten. Apple stellt über seinen Push-Dienst nur ein inhaltsloses Signal zu, dass neue Daten bereitliegen.</p>
+<h2 id="4-wo-die-daten-gespeichert-werden-ihre-icloud">4. Wo die Daten gespeichert werden: Ihre iCloud</h2>
+<p>FamilyTime speichert die Familiendaten lokal auf den Geräten und synchronisiert sie über <strong>Apple iCloud (CloudKit)</strong>:</p>
+<ul><li>Die Daten liegen in der privaten iCloud-Datenbank des Elternteils, der die Familie angelegt hat, und werden von dort mit den anderen Familienmitgliedern geteilt. Sie belegen dessen iCloud-Speicher.</li><li>Wir als Anbieter haben <strong>keinen Zugriff</strong> auf diese Daten. Apple verarbeitet sie als Anbieter von iCloud gemäss den Bedingungen und der Datenschutzrichtlinie von Apple (<a href="https://www.apple.com/legal/privacy">apple.com/legal/privacy</a>), die Sie mit Ihrer Apple-ID akzeptiert haben.</li><li>Apple kann Daten auch ausserhalb der Schweiz und der EU speichern, insbesondere in den USA. Massgebend sind die Garantien, die Apple dafür vorsieht.</li><li>Bei aktivem „Erweiterten Datenschutz für iCloud“ werden zusätzliche Datenkategorien Ende-zu-Ende verschlüsselt, gemäss den Angaben von Apple.</li></ul>
+<p>Wir betreiben keinen eigenen Server und geben keine Daten an Dritte weiter. Es werden keine Daten verkauft, und es gibt keine Werbung.</p>
+<h2 id="5-keine-analyse-kein-tracking">5. Keine Analyse, kein Tracking</h2>
+<p>FamilyTime enthält keine Analyse-, Werbe- oder Tracking-Dienste und keine Software von Drittanbietern. Die App erstellt kein Nutzungsprofil und verfolgt Sie nicht über andere Apps oder Websites hinweg.</p>
+<p><strong>Testphase (TestFlight):</strong> Während der Beta wird FamilyTime über Apples TestFlight verteilt. Wenn Sie in TestFlight Feedback senden oder dem Teilen von Absturzberichten zustimmen, erhalten wir über App Store Connect diese Angaben (z. B. Ihren Kommentar, Gerätemodell, iOS-Version, Absturzprotokoll und, falls Sie es angeben, Ihre E-Mail-Adresse). Wir nutzen sie ausschliesslich, um Fehler zu beheben. Massgebend sind zusätzlich die Bedingungen von Apple für TestFlight.</p>
+<h2 id="6-rechtsgrundlagen">6. Rechtsgrundlagen</h2>
+<ul><li><strong>Schweiz (revDSG):</strong> Wir bearbeiten Daten nur, soweit es für die Funktionen der App nötig ist, die Sie nutzen, und nach den Grundsätzen der Verhältnismässigkeit und Zweckbindung.</li><li><strong>EU/EWR (DSGVO):</strong> Die Verarbeitung erfolgt zur Bereitstellung der von Ihnen gewünschten App-Funktionen (Art. 6 Abs. 1 lit. b DSGVO). Für Fotos, Standort, Kamera und Mitteilungen holt iOS zusätzlich Ihre ausdrückliche Erlaubnis ein (Art. 6 Abs. 1 lit. a DSGVO). Sie können diese jederzeit in den iOS-Einstellungen widerrufen.</li><li><strong>Kinder:</strong> Die Nutzung durch Kinder setzt voraus, dass ein Elternteil die Familie einrichtet und das Gerät des Kindes koppelt. Damit willigen die Eltern in die Verarbeitung der Daten ihres Kindes ein, soweit eine Einwilligung erforderlich ist.</li></ul>
+<h2 id="7-daten-l-schen">7. Daten löschen</h2>
+<ul><li><strong>Familienmitglied entfernen:</strong> Eltern können ein Kind in der App entfernen. Seine Übernahmen, Fotos und Routen werden auf allen Geräten und in iCloud gelöscht.</li><li><strong>Fotos und Routen</strong> werden nach 7 Tagen automatisch gelöscht.</li><li><strong>Alle Daten in iCloud löschen:</strong> auf dem iPhone des Elternteils, der die Familie angelegt hat: <em>Einstellungen → [Ihr Name] → iCloud → Speicher verwalten → FamilyTime → Daten löschen</em>. Damit werden die geteilten Familiendaten für alle Mitglieder gelöscht.</li><li><strong>Daten auf einem Gerät löschen:</strong> App löschen. Das entfernt alle lokal gespeicherten Daten dieses Geräts.</li><li><strong>Berechtigungen widerrufen:</strong> Kamera, Standort, Mitteilungen und Bildschirmzeit können Sie jederzeit in den iOS-Einstellungen unter FamilyTime entziehen.</li></ul>
+<h2 id="8-ihre-rechte">8. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Da wir selbst keine Daten von Ihnen speichern, können Sie die meisten dieser Rechte direkt in der App oder in Ihren iCloud-Einstellungen ausüben (Ziffer 7). Bei Fragen erreichen Sie uns unter der E-Mail-Adresse in Ziffer 1.</p>
+<p>Sie können sich zudem bei einer Aufsichtsbehörde beschweren, in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB), in der EU bei der Aufsichtsbehörde Ihres Wohnsitzlandes.</p>
+<h2 id="9-sicherheit">9. Sicherheit</h2>
+<ul><li>Die Übertragung zwischen Geräten und iCloud erfolgt verschlüsselt.</li><li>Einmalcodes für den Eltern-Bereich werden nur als gesalzener Hash gespeichert und verfallen nach 10 Minuten.</li><li>Daten auf dem Gerät sind durch die iOS-Datenschutzklassen und den Gerätecode geschützt.</li></ul>
+<h2 id="10-nderungen">10. Änderungen</h2>
+<p>Wir passen diese Erklärung an, wenn sich die App oder die rechtlichen Anforderungen ändern. Die aktuelle Fassung finden Sie immer unter <a href="https://trajks.github.io/familytime/datenschutz/">https://trajks.github.io/familytime/datenschutz/</a>. Bei wesentlichen Änderungen weisen wir in der App darauf hin.</p>
+<footer>FamilyTime · Kontakt: <a href="mailto:familytime.app@icloud.com">familytime.app@icloud.com</a></footer>
+</main>
+</body>
+</html>
