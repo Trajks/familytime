@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- Quelle der öffentlichen Startseite. scripts/build_site.py kopiert sie nach site/index.html. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FamilyTime</title>
+<meta name="description" content="FamilyTime ist eine App für iPhone und iPad, mit der Kinder zusätzliche Bildschirmzeit verdienen, indem sie Aufgaben im Haushalt übernehmen.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* Night-Blue-Tokens wie die App (ADR-014) und die Datenschutzerklärung; dunkel zuerst. */
+:root {
+  --bg: #0A0C10; --surface: #171B22; --line: #2A303A; --ink: #F2F4F7; --muted: #8A93A3;
+  --accent: #7CC4FF; --link: #7CC4FF;
+  --f-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #F7F8FA; --surface: #FFFFFF; --line: #E2E5EA; --ink: #10141A; --muted: #5B6472;
+          --accent: #1B69AA; --link: #0B63B6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--f-text);
+       -webkit-text-size-adjust: 100%; }
+main { max-width: 880px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 64px; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+h1, h2, h3 { font-family: var(--f-display); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 1.9rem); line-height: 1.2; margin: 0 0 8px; }
+h3 { font-size: 1.08rem; line-height: 1.35; margin: 0 0 6px; }
+p { margin: 0 0 14px; }
+.lead { color: var(--muted); max-width: 60ch; }
+
+/* Kopf */
+.hero { text-align: center; padding: 72px 0 56px; }
+.hero img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1.05; margin: 0 0 12px; }
+.hero h1 span { color: var(--accent); }
+.hero .claim { font: 650 clamp(1.15rem, 3vw, 1.4rem)/1.35 var(--f-display); margin: 0 0 12px; }
+.hero .lead { margin: 0 auto 26px; }
+.badge { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+         background: var(--surface); color: var(--muted); font-size: .85rem; }
+
+section { padding: 48px 0; border-top: 1px solid var(--line); }
+section > .lead { margin-bottom: 28px; }
+
+/* Schritte */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;
+         grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line);
+            border-radius: 16px; padding: 16px; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px;
+                    border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700;
+                    margin-bottom: 12px; }
+.steps p { color: var(--muted); margin: 0; font-size: .95rem; }
+
+/* Zwei Spalten Eltern/Kinder */
+.cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.card ul { margin: 8px 0 0; padding-left: 1.15em; }
+.card li { margin: 6px 0; }
+.card li::marker { color: var(--accent); }
+
+/* Funktionen */
+.features { display: grid; gap: 22px 28px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.features p { color: var(--muted); font-size: .95rem; margin: 0; }
+
+/* Datenschutz-Punkte */
+.facts { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px;
+         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.facts li { display: flex; gap: 10px; align-items: baseline; }
+.facts li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+
+/* Beta */
+.button { display: inline-block; padding: 12px 24px; border-radius: 999px; background: var(--accent);
+          color: var(--bg); font-weight: 650; text-decoration: none; }
+.hero .button { margin-bottom: 18px; }
+.beta-apply { margin-top: 28px; }
+.small { color: var(--muted); font-size: .9rem; max-width: 60ch; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); margin: 10px 0 0; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 0; color: var(--muted); font-size: .9rem;
+         display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <img src="icon.png" alt="">
+  <h1>Family<span>Time</span></h1>
+  <p class="claim">Zeit verdienen statt Zeit streiten.</p>
+  <p class="lead">FamilyTime ist eine App für iPhone und iPad, gemacht für Familien. Kinder und Jugendliche verdienen sich zusätzliche Bildschirmzeit, indem sie freiwillig Aufgaben im Haushalt übernehmen: Geschirrspüler ausräumen, Hund ausführen, Wäsche aufhängen. Die Minuten werden sofort gutgeschrieben. Vertrauen zuerst, Kontrolle bei Bedarf.</p>
+  <div><a class="button" href="#beta">Beta-Familie werden</a></div>
+  <span class="badge">Für iPhone · zurzeit in der Beta (TestFlight)</span>
+</header>
+
+<section id="so-funktionierts">
+  <h2>So funktioniert’s</h2>
+  <p class="lead">Mithelfen. Zeit verdienen. Selbst entscheiden.</p>
+  <ol class="steps">
+    <li><h3>Familie einrichten</h3><p>Ein Elternteil legt die Familie an, fügt die Kinder hinzu und koppelt ihre iPhones per QR-Code. Eine Checkliste führt durch die Einrichtung.</p></li>
+    <li><h3>Gemeinsam abmachen</h3><p>Besprecht miteinander, welche Freizeit-Apps dazugehören und wie viel Basiszeit jedes Kind pro Tag hat. Die Basiszeit gibt es ohne Gegenleistung. Die Eltern stellen beides in der App ein.</p></li>
+    <li><h3>Aufgaben anlegen</h3><p>Bei jeder Aufgabe steht, wie viele Minuten es dafür zusätzlich gibt und wie viel Zeit fürs Erledigen bleibt. Auf Wunsch wiederholt sie sich. Sie gilt für alle Kinder oder für bestimmte.</p></li>
+    <li><h3>Übernehmen und erledigen</h3><p>Das Kind sucht sich selbst eine Aufgabe aus und meldet sie als erledigt, je nach Aufgabe mit Foto oder aufgezeichneter Route.</p></li>
+    <li><h3>Sofort Zeit bekommen</h3><p>Die Minuten landen direkt im Guthaben. Eltern müssen nichts freigeben. Sie sehen, was ihr Kind beigetragen hat, und können es ansprechen, wenn etwas noch nicht passt.</p></li>
+  </ol>
+</section>
+
+<section id="eltern-kinder">
+  <h2>Für Eltern und Kinder</h2>
+  <p class="lead">Klare Abmachungen, die alle kennen. Kinder gestalten mit, Eltern begleiten.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Eltern</h3>
+      <ul>
+        <li>wählen die Freizeit-Apps und die tägliche Basiszeit pro Kind</li>
+        <li>legen Aufgaben an und wie viele Minuten es dafür gibt</li>
+        <li>können zusätzliche Zeit schenken, einfach so</li>
+        <li>sehen, was erledigt wurde, und können Unstimmigkeiten ansprechen und korrigieren</li>
+        <li>sind alle gleichberechtigt, ein zweites Elternteil lässt sich einladen</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Kinder und Jugendliche</h3>
+      <ul>
+        <li>sehen jederzeit, wie viel Bildschirmzeit noch übrig ist</li>
+        <li>wählen selbst, welche Aufgabe sie übernehmen, ganz freiwillig</li>
+        <li>wissen vorher, ob ein Foto oder eine Route dazugehört</li>
+        <li>bekommen die Minuten sofort, ohne auf eine Freigabe zu warten</li>
+        <li>behalten verdiente Minuten auch über Mitternacht</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="lernen">
+  <h2>Was Kinder dabei lernen</h2>
+  <p class="lead">Kinder erleben, dass Bildschirmzeit nicht unbegrenzt da ist, dass sich Einsatz lohnt und dass sie selbst entscheiden, wofür sie ihre Zeit nutzen.</p>
+  <div class="features">
+    <div><h3>Zeit ist begrenzt</h3><p>Wie beim Taschengeld gibt es ein Guthaben, das aufgebraucht werden kann. Kinder lernen, es einzuteilen. Kurz bevor die Zeit aufgebraucht ist, bekommt das Kind eine Erinnerung.</p></div>
+    <div><h3>Einsatz lohnt sich</h3><p>Die Basiszeit gibt es ohne Gegenleistung. Wer mehr möchte, trägt freiwillig etwas zur Familie bei und sieht sofort, was es bringt.</p></div>
+    <div><h3>Selbst entscheiden</h3><p>Kinder wählen selbst, ob und welche Aufgabe sie übernehmen und wofür sie ihre Minuten nutzen.</p></div>
+  </div>
+</section>
+
+<section id="funktionen">
+  <h2>Was FamilyTime kann</h2>
+  <p class="lead">Gebaut auf den Bildschirmzeit-Funktionen von iOS.</p>
+  <div class="features">
+    <div><h3>Echte Bildschirmzeit-Steuerung</h3><p>Die gewählten Freizeit-Apps sind gesperrt, wenn das Guthaben aufgebraucht ist, und frei, solange Zeit da ist.</p></div>
+    <div><h3>Zeitguthaben</h3><p>Basiszeit, verdiente Minuten, geschenkte Zeit, genutzte Zeit und Korrekturen werden nachvollziehbar verbucht. Das Guthaben fällt nie unter null.</p></div>
+    <div><h3>Gemeinsamer Aufgabenpool</h3><p>Aufgaben für alle Kinder („wer zuerst kommt“ oder „jedes Kind“) oder nur für bestimmte, einmalig oder wiederkehrend.</p></div>
+    <div><h3>Nachweis per Foto oder Route</h3><p>Fotos nur mit der Kamera in der App, die Route nur bei Aufgaben, für die Eltern sie gewählt haben. Beides wird nach 7 Tagen automatisch gelöscht.</p></div>
+    <div><h3>Mitteilungen</h3><p>Das Eltern-iPhone meldet, wenn eine Aufgabe erledigt wurde oder wenn die Bildschirmzeit auf einem Kinder-iPhone ausgeschaltet ist.</p></div>
+    <div><h3>Eltern-Code</h3><p>Mit einem Einmalcode, der nach 10 Minuten verfällt, öffnen Eltern den Eltern-Bereich direkt auf dem iPhone des Kindes.</p></div>
+  </div>
+</section>
+
+<section id="datenschutz">
+  <h2>Eure Daten bleiben in eurer Familie</h2>
+  <p class="lead">FamilyTime hat keinen eigenen Server. Alles bleibt auf den Geräten eurer Familie und in eurer iCloud.</p>
+  <ul class="facts">
+    <li>Kein Konto, keine Registrierung</li>
+    <li>Keine Werbung</li>
+    <li>Kein Tracking, keine Analyse-Dienste</li>
+    <li>Keine Weitergabe an Dritte</li>
+    <li>Sync über eure iCloud (CloudKit)</li>
+    <li>FamilyTime kennt die Namen der gesperrten Apps nicht</li>
+  </ul>
+  <p>Alle Details stehen in der <a href="datenschutz/">Datenschutzerklärung</a>.</p>
+</section>
+
+<section id="beta">
+  <h2>Beta-Familie werden</h2>
+  <p class="lead">Wir suchen Familien, die FamilyTime im Alltag ausprobieren und uns ehrlich sagen, was gut ist und was nervt.</p>
+  <div class="cols">
+    <div class="card">
+      <h3>Das braucht ihr</h3>
+      <ul>
+        <li>mindestens ein iPhone eines Elternteils und eines Kindes, alle mit iOS 26 und eigener Apple-ID</li>
+        <li>die Apple-Familienfreigabe, in der die Kinder als Kind eingetragen sind</li>
+        <li>Kinder, die selbst Lust haben mitzumachen</li>
+        <li>etwas Geduld: Eine Beta kann Fehler haben</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>So läuft es ab</h3>
+      <ul>
+        <li>Ihr meldet euch per E-Mail. Wenn es passt, laden wir euch über Apples TestFlight ein, jede Person mit einer eigenen Einladung.</li>
+        <li>Ihr richtet FamilyTime ein. Dabei unterstützen euch die <a href="hilfe/">Hilfe</a> und wir.</li>
+        <li>Ihr nutzt die App 4 bis 6 Wochen im Alltag, kostenlos.</li>
+        <li>Ihr gebt uns Feedback. Aufhören könnt ihr jederzeit.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="beta-apply">
+    <p><a class="button" href="mailto:familytime.app@icloud.com?subject=Beta-Familie%20werden&amp;body=Hallo%0D%0A%0D%0AWir%20m%C3%B6chten%20FamilyTime%20als%20Beta-Familie%20testen.%0D%0A%0D%0AiPhones%20der%20Eltern%20%28Modell%2C%20iOS-Version%29%3A%0D%0AiPhones%20der%20Kinder%20%28Modell%2C%20iOS-Version%29%3A%0D%0AAlter%20der%20Kinder%3A%0D%0AApple-Familienfreigabe%20eingerichtet%20%28ja/nein/weiss%20nicht%29%3A%0D%0AE-Mail-Adressen%20der%20Apple-IDs%20aller%20Familienmitglieder%2C%20die%20mitmachen%20%28Eltern%20und%20Kinder%29%2C%20f%C3%BCr%20die%20TestFlight-Einladung%3A%0D%0A%0D%0AFreundliche%20Gr%C3%BCsse%0D%0A">Per E-Mail anmelden</a></p>
+    <p class="small">Öffnet eine vorbereitete E-Mail, die ihr vor dem Senden anpassen könnt. Klappt das nicht, schreibt an <a href="mailto:familytime.app@icloud.com">familytime.app@icloud.com</a>. Bitte meldet euch als Eltern an und lasst die Namen der Kinder weg. Die E-Mail-Adressen brauchen wir nur für die Einladung. Wir nutzen eure Angaben nur für die Beta.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Häufige Fragen</h2>
+  <p class="lead">Ihr nutzt FamilyTime schon und kommt nicht weiter? Antworten findet ihr in der <a href="hilfe/">Hilfe</a>.</p>
+  <details>
+    <summary>Was brauchen wir, um FamilyTime zu nutzen?</summary>
+    <p>Ein iPhone mit iOS 26 für jedes Familienmitglied, das mitmacht, jeweils mit eigener Apple-ID. Die Kinder müssen in der Apple-Familienfreigabe als Kind eingetragen sein. Die Familiendaten liegen in der iCloud des Elternteils, der die Familie anlegt.</p>
+  </details>
+  <details>
+    <summary>Müssen wir jede Aufgabe kontrollieren?</summary>
+    <p>Nein. Die Minuten werden sofort gutgeschrieben, Eltern müssen nichts freigeben. Wenn etwas nicht stimmt, sprecht am besten zuerst miteinander. Danach könnt ihr die Minuten mit einer Begründung zurückbuchen. Euer Kind sieht, was korrigiert wurde und warum.</p>
+  </details>
+  <details>
+    <summary>Sieht FamilyTime, was unser Kind am Handy macht?</summary>
+    <p>Nein. iOS meldet der App nur, dass eine bestimmte Nutzungsdauer erreicht wurde. Welche App wie lange genutzt wurde und was darin passiert, erfährt FamilyTime nicht.</p>
+  </details>
+  <details>
+    <summary>Wird der Standort unseres Kindes verfolgt?</summary>
+    <p>Nur bei Aufgaben, für die Eltern ausdrücklich den Nachweis „Route“ gewählt haben, und nur während der Aufgabe. Das Kind sieht vorher und währenddessen, dass der Weg aufgezeichnet wird. Sonst erfasst die App keinen Standort.</p>
+  </details>
+  <details>
+    <summary>Was kostet FamilyTime?</summary>
+    <p>Während der Beta ist FamilyTime kostenlos. Über Preise entscheiden wir erst nach der Beta.</p>
+  </details>
+  <details>
+    <summary>Wie können wir mittesten?</summary>
+    <p>Die Beta läuft zurzeit mit wenigen Familien über TestFlight. Voraussetzungen, Ablauf und Anmeldung stehen unter <a href="#beta">Beta-Familie werden</a>.</p>
+  </details>
+</section>
+
+<footer>
+  <span>FamilyTime · Danijel Trajkovic, Schweiz</span>
+  <span><a href="hilfe/">Hilfe</a> · <a href="datenschutz/">Datenschutzerklärung</a> · <a href="mailto:familytime.app@icloud.com">Kontakt</a></span>
+</footer>
+
+</main>
+</body>
+</html>

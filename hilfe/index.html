@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe zu FamilyTime</title>
+<meta name="robots" content="noindex">
+<style>
+/* Night-Blue-Tokens wie die App (ADR-014); dunkel zuerst, helle Variante fürs Lesen bei Tag. */
+:root {
+  --bg: #0A0C10; --surface: #171B22; --line: #2A303A; --ink: #F2F4F7; --muted: #8A93A3;
+  --accent: #7CC4FF; --link: #7CC4FF;
+  --f-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --f-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark light;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #F7F8FA; --surface: #FFFFFF; --line: #E2E5EA; --ink: #10141A; --muted: #5B6472;
+          --accent: #1B69AA; --link: #0B63B6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-text);
+       -webkit-text-size-adjust: 100%; }
+main { max-width: 760px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-left)) 80px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-weight: 650;
+         font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+h1 { font: 700 clamp(2rem, 5vw, 2.8rem)/1.1 var(--f-display); letter-spacing: -.02em; margin: 18px 0 8px; }
+h2 { font: 650 1.35rem/1.3 var(--f-display); margin: 44px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+h3 { font: 650 1.05rem/1.4 var(--f-display); margin: 28px 0 6px; }
+p, li { color: var(--ink); }
+p:first-of-type { color: var(--muted); }
+ul, ol { padding-left: 1.2em; }
+li { margin: 6px 0; }
+li::marker { color: var(--accent); }
+h2, h3 { scroll-margin-top: 16px; }
+.toc { margin: 24px 0; padding: 10px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.toc p { margin: 0; }
+.toc a { display: block; padding: 5px 0; text-decoration: none; }
+.toc .toc-section { font-weight: 650; margin-top: 10px; }
+strong { font-weight: 650; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+code { font-size: .9em; padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); }
+.table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 4px 14px; }
+  td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .72rem;
+               text-transform: uppercase; letter-spacing: .06em; }
+}
+footer { margin-top: 56px; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="../">FamilyTime</a>
+<h1 id="hilfe-zu-familytime">Hilfe zu FamilyTime</h1>
+<p>Antworten auf die häufigsten Fragen. Stand: 9. Dezember 2026, FamilyTime 0.1.0 (97).</p>
+<nav class="toc" aria-label="Inhalt"><p class="toc-section"><a href="#erste-hilfe">Erste Hilfe</a></p><p class="toc-section"><a href="#einrichten">Einrichten</a></p><p><a href="#voraussetzungen">Was brauchen wir?</a></p><p><a href="#installieren">Wie installieren wir FamilyTime?</a></p><p><a href="#einrichtung">Wie richten wir FamilyTime ein?</a></p><p><a href="#beispielfamilie">Warum sehen wir Mia und Noah?</a></p><p><a href="#koppeln">Wie koppeln wir ein Kinder-iPhone?</a></p><p><a href="#koppeln-problem">Das Koppeln klappt nicht</a></p><p><a href="#bildschirmzeit">Wie richten wir Bildschirmzeit und Löschschutz ein?</a></p><p><a href="#kein-kind">«Nicht mit der Apple-ID eines Kindes angemeldet»</a></p><p><a href="#zweites-elternteil">Wie kommt das zweite Elternteil dazu?</a></p><p><a href="#eltern-code">Der Eltern-Code funktioniert nicht</a></p><p><a href="#neues-iphone">Unser Kind hat ein neues iPhone</a></p><p><a href="#mein-look">Kann unser Kind Farbe und Symbol selbst wählen?</a></p><p class="toc-section"><a href="#zeit">Zeit und Guthaben</a></p><p><a href="#zaehlung">Wie wird die Zeit gezählt?</a></p><p><a href="#mitternacht">Was passiert um Mitternacht?</a></p><p><a href="#zeit-einstellen">Wie geben wir mehr oder weniger Zeit?</a></p><p><a href="#gesperrt">Die Apps sind gesperrt, obwohl noch Zeit da ist</a></p><p><a href="#nicht-gesperrt">Die Apps werden nicht gesperrt</a></p><p><a href="#nachtruhe">Können wir Nacht- oder Lernzeiten festlegen?</a></p><p class="toc-section"><a href="#aufgaben">Aufgaben</a></p><p><a href="#aufgabe-erstellen">Wie erstellen wir eine Aufgabe?</a></p><p><a href="#verteilung">«Wer zuerst kommt» oder «Jedes Kind»?</a></p><p><a href="#aufgabe-weg">Die Aufgabe ist verschwunden</a></p><p><a href="#abgelaufen">Die Zeit zum Erledigen ist abgelaufen</a></p><p><a href="#beanstanden">Müssen wir erledigte Aufgaben freigeben?</a></p><p><a href="#foto-route">Foto oder Route funktioniert nicht</a></p><p class="toc-section"><a href="#abgleich">Abgleich und Mitteilungen</a></p><p><a href="#sync">Änderungen kommen nicht auf dem anderen iPhone an</a></p><p><a href="#mitteilungen">Es kommen keine Mitteilungen</a></p><p><a href="#andere-geraete">Läuft FamilyTime auf iPad, Apple Watch oder Android?</a></p><p class="toc-section"><a href="#aufhoeren">Aufhören und löschen</a></p><p><a href="#beenden">Wie hören wir mit der Beta auf?</a></p><p><a href="#kind-entfernen">Was bedeutet «Kind entfernen»?</a></p><p class="toc-section"><a href="#problem-melden">Problem melden</a></p></nav>
+<h2 id="erste-hilfe">Erste Hilfe</h2>
+<p>Wenn etwas nicht funktioniert, hilft oft schon das:</p>
+<ol><li>FamilyTime auf allen iPhones der Familie in der TestFlight-App aktualisieren.</li><li>Prüfen, ob alle iPhones Internet haben und bei iCloud angemeldet sind.</li><li>FamilyTime zuerst auf dem Eltern-iPhone öffnen und <strong>Zahnrad → Jetzt abgleichen</strong> antippen, dann auf dem Kinder-iPhone öffnen.</li></ol>
+<p>Hilft das nicht, <a href="#problem-melden">meldet euch bei uns</a>.</p>
+<h2 id="einrichten">Einrichten</h2>
+<h3 id="voraussetzungen">Was brauchen wir?</h3>
+<ul><li>Ein iPhone mit iOS 26 für jede Person, die mitmacht, jeweils mit eigener Apple-ID und bei iCloud angemeldet.</li><li>Die Familienfreigabe von Apple. Die Kinder sind dort als Kind (unter 18) eingetragen.</li><li>Einen Gerätecode auf jedem Kinder-iPhone.</li></ul>
+<h3 id="installieren">Wie installieren wir FamilyTime?</h3>
+<p>Während der Beta gibt es FamilyTime nicht im App Store, sondern über Apples App «TestFlight».</p>
+<ol><li><strong>Anmelden:</strong> Schreibt uns, wer mitmacht, am besten über «Beta-Familie werden» auf unserer <a href="../#beta">Startseite</a>. Jede Person braucht eine eigene Einladung, auch die Kinder. Gebt uns deshalb die E-Mail-Adressen der Apple-IDs aller Familienmitglieder an, die mitmachen.</li><li><strong>Einladung annehmen:</strong> Ihr bekommt eine E-Mail von Apple. Ladet auf jedem iPhone die App «TestFlight» aus dem App Store, öffnet die Einladung auf diesem iPhone und tippt «Akzeptieren».</li><li><strong>Installieren:</strong> In TestFlight bei FamilyTime «Installieren» antippen. Das macht ihr auf allen iPhones, auf denen der Eltern und auf denen der Kinder.</li></ol>
+<p>Neue Versionen installiert ihr ebenfalls über TestFlight. Ihr könnt dort automatische Updates einschalten.</p>
+<h3 id="einrichtung">Wie richten wir FamilyTime ein?</h3>
+<p>Nehmt euch etwa eine halbe Stunde Zeit, am besten gemeinsam mit euren Kindern. Besprecht vorher, welche Freizeit-Apps dazugehören und wie viel Basiszeit es pro Tag gibt.</p>
+<ol><li><strong>Familienfreigabe:</strong> Prüft auf dem Eltern-iPhone in den Einstellungen unter «Familie», ob euer Kind eingetragen ist. Apple erklärt es unter <a href="https://support.apple.com/de-ch/108380">Familienfreigabe einrichten</a>.</li><li><strong>Familie anlegen:</strong> In FamilyTime den Tab «Eltern» öffnen und «Eigene Familie einrichten» antippen. Die Familie legt am besten das Elternteil an, das später alle iPhones koppelt.</li><li><strong>Kinder hinzufügen</strong> und die Basiszeit festlegen.</li><li><strong>Kinder-iPhones koppeln:</strong> siehe <a href="#koppeln">Kinder-iPhone koppeln</a>.</li><li><strong>Bildschirmzeit einrichten:</strong> siehe <a href="#bildschirmzeit">Bildschirmzeit und Löschschutz</a>.</li></ol>
+<p>Die Checkliste «Einrichtung» im Tab «Eltern» zeigt, was noch fehlt.</p>
+<h3 id="beispielfamilie">Warum sehen wir Mia und Noah?</h3>
+<p>Das ist eine Beispielfamilie zum Ausprobieren. Sie verschwindet, sobald ihr «Eigene Familie einrichten» antippt. Auf dem Kinder-iPhone müsst ihr keine Familie anlegen, dort genügt das Koppeln.</p>
+<h3 id="koppeln">Wie koppeln wir ein Kinder-iPhone?</h3>
+<ol><li>FamilyTime auf dem Kinder-iPhone <a href="#installieren">installieren</a>.</li><li>Auf dem Eltern-iPhone das Kind antippen, dann «iPhone koppeln». Es erscheint ein QR-Code.</li><li>Auf dem Kinder-iPhone die Kamera öffnen, den Code scannen und den Link antippen.</li></ol>
+<p>Der Code gilt 15 Minuten. Ihr könnt stattdessen auch den Link senden.</p>
+<h3 id="koppeln-problem">Das Koppeln klappt nicht</h3>
+<ul><li><strong>Wer hat die Familie angelegt?</strong> Nur dieses Elternteil kann iPhones koppeln.</li><li><strong>Richtige Apple-ID?</strong> Auf dem Kinder-iPhone muss die Apple-ID des Kindes angemeldet sein, nicht eure.</li><li><strong>Code abgelaufen?</strong> Fenster schliessen und «iPhone koppeln» neu antippen.</li><li><strong>Verwaltete Schul-Apple-ID?</strong> Diese dürfen meist keine iCloud-Daten teilen. Das Kind braucht eine private Apple-ID.</li></ul>
+<h3 id="bildschirmzeit">Wie richten wir Bildschirmzeit und Löschschutz ein?</h3>
+<ol><li>Auf dem Eltern-iPhone das Kind antippen, dann «Eltern-Code».</li><li>Auf dem Kinder-iPhone in FamilyTime oben rechts «…» antippen, «Eltern-Bereich (mit Eltern-Code)» wählen und den Code eingeben.</li><li>«Erlauben» antippen. iOS fragt nach der Apple-ID eines Elternteils: Meldet euch mit <strong>eurer eigenen</strong> an, nicht mit der des Kindes.</li><li>Die Freizeit-Apps wählen, zum Beispiel Spiele und Videos. Telefon, Nachrichten und Schul-Apps nicht wählen.</li></ol>
+<p>Danach kann euer Kind FamilyTime nicht ohne eure Zustimmung löschen oder abschalten.</p>
+<h3 id="kein-kind">«Nicht mit der Apple-ID eines Kindes angemeldet»</h3>
+<p>Apple erkennt auf diesem iPhone kein Kind aus eurer Familienfreigabe. Prüft in den Einstellungen des Eltern-iPhones unter «Familie», ob das Kind eingetragen ist und das Geburtsdatum stimmt. Ab 18 gilt man bei Apple als erwachsen, dann gibt es keinen Löschschutz. Stellt dieses Kind am besten auf «Ohne Limit»: Es kann Aufgaben übernehmen und Minuten sammeln, gesperrt wird nichts. Siehe auch Apples Anleitung <a href="https://support.apple.com/de-ch/102617">Account für ein Kind erstellen</a>.</p>
+<h3 id="zweites-elternteil">Wie kommt das zweite Elternteil dazu?</h3>
+<p>Auf dem iPhone, mit dem ihr die Familie angelegt habt: <strong>Zahnrad → Elternteil einladen</strong>. Den QR-Code scannt das zweite Elternteil mit der Kamera. Danach sehen beide alles und dürfen beide alles einstellen. Nur das Koppeln weiterer iPhones bleibt beim Elternteil, das die Familie angelegt hat.</p>
+<h3 id="eltern-code">Der Eltern-Code funktioniert nicht</h3>
+<p>Er gilt nur einmal und nur 10 Minuten. Beide iPhones brauchen Internet. Wartet nach dem Erzeugen einen Moment und versucht es sonst mit einem neuen Code.</p>
+<h3 id="neues-iphone">Unser Kind hat ein neues iPhone</h3>
+<p>Mit derselben Apple-ID erkennt FamilyTime es automatisch. Nach der Installation müsst ihr nur <a href="#bildschirmzeit">Bildschirmzeit und Löschschutz</a> neu einrichten. Mit einer anderen Apple-ID: auf der Seite des Kindes «Neu koppeln».</p>
+<h3 id="mein-look">Kann unser Kind Farbe und Symbol selbst wählen?</h3>
+<p>Ja, seit Build 123. Auf dem Kinder-Gerät oben rechts «…» antippen und «Mein Look» wählen. Dort sucht das Kind eine der vier Farben und ein Symbol aus (zum Beispiel 🦊 oder ⚽️) oder bleibt beim Anfangsbuchstaben. Ihr seht das Symbol auf eurem Gerät immer zusammen mit dem Namen. Name, Zeit und Regeln bestimmt weiterhin ihr.</p>
+<h2 id="zeit">Zeit und Guthaben</h2>
+<h3 id="zaehlung">Wie wird die Zeit gezählt?</h3>
+<p>Nur die gewählten Freizeit-Apps zählen, in Schritten von 5 Minuten. Die Anzeige kann also etwas hinterherhinken. Zuerst wird die Basiszeit verbraucht, danach die verdiente Zeit.</p>
+<h3 id="mitternacht">Was passiert um Mitternacht?</h3>
+<p>Nicht genutzte Basiszeit und Bonuszeit verfallen, verdiente Minuten bleiben. Danach gibt es die neue Basiszeit.</p>
+<h3 id="zeit-einstellen">Wie geben wir mehr oder weniger Zeit?</h3>
+<p>Kind antippen, dann «Zeit und Bonus einstellen». Dort findet ihr:</p>
+<ul><li><strong>Basiszeit pro Tag:</strong> gilt ab sofort.</li><li><strong>Bonuszeit:</strong> ein Geschenk für heute, ohne Aufgabe. Ihr könnt sie wieder zurücknehmen, solange sie nicht genutzt ist.</li><li><strong>Ohne Limit:</strong> FamilyTime sperrt bei diesem Kind nichts und zählt keine Nutzung.</li></ul>
+<h3 id="gesperrt">Die Apps sind gesperrt, obwohl noch Zeit da ist</h3>
+<ol><li>FamilyTime auf dem Kinder-iPhone öffnen. Meist löst sich die Sperre dann.</li><li>Habt ihr in Apples Bildschirmzeit eine <strong>Auszeit</strong> oder ein <strong>App-Limit</strong> eingestellt? Beides gilt zusätzlich, auch wenn in FamilyTime noch Guthaben da ist.</li><li>Eilt es? Öffnet auf dem Kinder-iPhone mit dem Eltern-Code die Bildschirmzeit und tippt «Alle Sperren aufheben». Das gilt, bis sich das Guthaben ändert.</li></ol>
+<p>Bleibt die Sperre, <a href="#problem-melden">meldet es uns</a> bitte vom Kinder-iPhone aus.</p>
+<h3 id="nicht-gesperrt">Die Apps werden nicht gesperrt</h3>
+<p>Tippt auf dem Eltern-iPhone das Kind an und schaut unter «iPhone» nach:</p>
+<ul><li><strong>«Bildschirmzeit fehlt» oder «Keine Freizeit-Apps»:</strong> <a href="#bildschirmzeit">Bildschirmzeit einrichten</a>.</li><li><strong>«Ohne Limit»:</strong> Dann sperrt FamilyTime absichtlich nichts.</li><li><strong>Eine App fehlt in der Auswahl:</strong> Mit dem Eltern-Code auf dem Kinder-iPhone «Auswahl ändern» antippen.</li></ul>
+<h3 id="nachtruhe">Können wir Nacht- oder Lernzeiten festlegen?</h3>
+<p>In FamilyTime noch nicht. Nutzt dafür die «Auszeit» von Apple: auf dem Eltern-iPhone <strong>Einstellungen → Bildschirmzeit</strong>, dann euer Kind wählen. Die Anleitung dazu findet ihr in FamilyTime unter dem Zahnrad.</p>
+<h2 id="aufgaben">Aufgaben</h2>
+<h3 id="aufgabe-erstellen">Wie erstellen wir eine Aufgabe?</h3>
+<p>Im Tab «Eltern» unten «Aufgabe erstellen» antippen. Ihr legt fest, wie viele Minuten es gibt, wie lange das Kind Zeit hat, für wen die Aufgabe ist, ob sie sich wiederholt und ob es ein Foto oder eine Route braucht.</p>
+<h3 id="verteilung">«Wer zuerst kommt» oder «Jedes Kind»?</h3>
+<ul><li><strong>Wer zuerst kommt:</strong> Ein Kind erledigt die Aufgabe, danach ist sie für alle weg.</li><li><strong>Jedes Kind:</strong> Jedes gewählte Kind macht sie selbst und bekommt die Minuten.</li></ul>
+<h3 id="aufgabe-weg">Die Aufgabe ist verschwunden</h3>
+<p>Meist ist sie für heute oder diese Woche schon erledigt, an diesem Wochentag nicht dran oder pausiert. Einmalige Aufgaben verschwinden nach dem Erledigen. Mit «Immer wieder verwenden» bleiben sie in der Aufgabenliste der Eltern und lassen sich dort mit «Wieder frei» neu freigeben.</p>
+<h3 id="abgelaufen">Die Zeit zum Erledigen ist abgelaufen</h3>
+<p>Dann wird die Aufgabe wieder frei, und das Kind kann sie nochmals übernehmen. War die Zeit zu knapp, könnt ihr sie in der Aufgabe verlängern.</p>
+<h3 id="beanstanden">Müssen wir erledigte Aufgaben freigeben?</h3>
+<p>Nein, die Minuten sind sofort da. Passt etwas nicht, sprecht am besten zuerst miteinander. Danach könnt ihr im Tab «Eltern» unter «Aktivität» die Aufgabe öffnen und «Beanstanden» antippen. Die Minuten werden zurückgebucht, soweit noch Guthaben da ist, und euer Kind sieht den Grund.</p>
+<h3 id="foto-route">Foto oder Route funktioniert nicht</h3>
+<ul><li><strong>Foto:</strong> Erlaubt FamilyTime in den iOS-Einstellungen den Zugriff auf die Kamera. Fotos aus der Mediathek gehen absichtlich nicht.</li><li><strong>Route:</strong> Erlaubt FamilyTime in den iOS-Einstellungen den Standort. Ohne Route zählt die Aufgabe trotzdem.</li></ul>
+<p>Fotos und Routen werden nach 7 Tagen automatisch gelöscht.</p>
+<h2 id="abgleich">Abgleich und Mitteilungen</h2>
+<h3 id="sync">Änderungen kommen nicht auf dem anderen iPhone an</h3>
+<p>Folgt zuerst der <a href="#erste-hilfe">ersten Hilfe</a>. Schaut danach auf dem Eltern-iPhone unter <strong>Zahnrad → Geräte &amp; iCloud</strong>, was dort steht:</p>
+<ul><li><strong>«Der iCloud-Speicher ist voll»:</strong> Die Familiendaten liegen in der iCloud des Elternteils, das die Familie angelegt hat. Dort braucht es Platz.</li><li><strong>«Nicht mit iCloud verbunden»:</strong> In den iOS-Einstellungen beim Apple-Account anmelden.</li><li><strong>«Keinen Zugriff mehr» oder «gibt es nicht mehr»:</strong> Das iPhone neu koppeln.</li></ul>
+<h3 id="mitteilungen">Es kommen keine Mitteilungen</h3>
+<p>Erlaubt in den iOS-Einstellungen Mitteilungen für FamilyTime. FamilyTime meldet sich nur bei diesen Gelegenheiten:</p>
+<ul><li><strong>Eltern-iPhone:</strong> wenn eine Aufgabe erledigt wurde oder die Bildschirmzeit auf einem Kinder-iPhone ausgeschaltet ist.</li><li><strong>Kinder-iPhone:</strong> wenn ihr eine Aufgabe für das Kind erstellt oder wieder freigebt. Tägliche und wöchentliche Wiederholungen melden sich nicht.</li><li><strong>Kinder-Gerät, vor der Sperre (seit Build 128):</strong> 15 und 5 Minuten bevor die Freizeit-Apps gesperrt werden. So kann das Kind ein Spiel beenden oder speichern und lernt, seine Zeit einzuteilen. Die Erinnerung kommt auch im Fokus an. iOS meldet etwas verzögert, «5 Minuten» heisst eher 4–5. Bei weniger als 15 Minuten Guthaben kommt nur die 5-Minuten-Erinnerung.</li></ul>
+<p>Beide iPhones brauchen Internet. iOS kann Mitteilungen verzögern, zum Beispiel im Stromsparmodus. Wischt FamilyTime im App-Umschalter nicht nach oben weg, sonst kommt die Mitteilung vielleicht erst beim nächsten Öffnen.</p>
+<h3 id="andere-geraete">Läuft FamilyTime auf iPad, Apple Watch oder Android?</h3>
+<p>Auf dem iPad ja: seit Build 120 läuft FamilyTime auf iPhone und iPad, als Kinder- oder Eltern-Gerät. Ein iPad koppelt ihr genau wie ein iPhone. Nutzt pro Kind vorerst nur ein Gerät mit FamilyTime: Spielt ein Kind gleichzeitig auf iPhone und iPad, kann das Guthaben kurz überzogen werden, bis sich beide abgeglichen haben.</p>
+<p>Auf der Apple Watch und unter Android läuft FamilyTime nicht und sperrt dort nichts. Dort könnt ihr Apples Bildschirmzeit nutzen, für Android gibt es eigene Lösungen von Google.</p>
+<h2 id="aufhoeren">Aufhören und löschen</h2>
+<h3 id="beenden">Wie hören wir mit der Beta auf?</h3>
+<ol><li>Auf jedem Kinder-iPhone mit dem Eltern-Code die Bildschirmzeit öffnen und «Alle Sperren aufheben» antippen.</li><li>FamilyTime auf den Kinder-iPhones löschen. iOS verlangt dafür eure Zustimmung.</li><li>Auf dem Eltern-iPhone, mit dem ihr die Familie angelegt habt: <strong>Zahnrad → Familie zurücksetzen</strong>. Das löscht alle Familiendaten, auch in iCloud, und lässt sich <strong>nicht rückgängig machen</strong>.</li><li>FamilyTime auf den Eltern-iPhones löschen.</li></ol>
+<p>Sollen wir auch eure Anmeldedaten löschen, schreibt uns kurz. Mehr dazu in der <a href="../datenschutz/">Datenschutzerklärung</a>.</p>
+<h3 id="kind-entfernen">Was bedeutet «Kind entfernen»?</h3>
+<p>Guthaben, Verlauf, persönliche Aufgaben, Fotos und Routen dieses Kindes werden gelöscht. Das lässt sich nicht rückgängig machen. Einzelne Aufgaben oder Zeiten könnt ihr ändern, ohne das Kind zu entfernen.</p>
+<h2 id="problem-melden">Problem melden</h2>
+<p>Meldet Probleme am besten von dem iPhone aus, auf dem sie auftreten:</p>
+<ul><li><strong>Eltern-iPhone:</strong> Zahnrad, dann ganz unten «Problem melden».</li><li><strong>Kinder-iPhone:</strong> oben rechts «…» antippen, dann «Problem melden». Das geht ohne Eltern-Code.</li></ul>
+<p>Es öffnet sich eine E-Mail mit einem technischen Protokoll. Es enthält die Vornamen eurer Familie, aber keine Fotos und keine Orte. Ihr seht alles, bevor ihr sendet. Schreibt dazu, was passiert ist und ungefähr wann.</p>
+<p>Fragen und Ideen könnt ihr auch direkt an <a href="mailto:familytime.app@icloud.com">familytime.app@icloud.com</a> schicken. Bitte sendet uns keine Passwörter oder Codes, wir fragen nie danach.</p>
+<footer>FamilyTime · Kontakt: <a href="mailto:familytime.app@icloud.com">familytime.app@icloud.com</a></footer>
+</main>
+</body>
+</html>
