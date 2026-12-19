@@ -56,6 +56,18 @@ section > .lead { margin-bottom: 28px; }
                     margin-bottom: 12px; }
 .steps p { color: var(--muted); margin: 0; font-size: .95rem; }
 
+/* App-Ansichten: auf dem Handy seitlich wischen, ab Tablet nebeneinander */
+.shots { list-style: none; margin: 0; padding: 4px 0 12px; display: grid; gap: 18px; grid-auto-flow: column;
+         grid-auto-columns: min(66vw, 250px); overflow-x: auto; scroll-snap-type: x mandatory; }
+.shots li { scroll-snap-align: start; }
+.shots img { display: block; width: 100%; height: auto; border: 6px solid #05070A; border-radius: 34px;
+             box-shadow: 0 0 0 1px var(--line); margin: 1px 1px 14px; max-width: calc(100% - 2px); }
+.shots p { color: var(--muted); margin: 0; font-size: .95rem; }
+@media (min-width: 760px) {
+  .shots { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+  .shots img { border-width: 5px; border-radius: 26px; }
+}
+
 /* Zwei Spalten Eltern/Kinder */
 .cols { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
@@ -115,6 +127,18 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 0; color: var(--mute
     <li><h3>Übernehmen und erledigen</h3><p>Das Kind sucht sich selbst eine Aufgabe aus und meldet sie als erledigt, je nach Aufgabe mit Foto oder aufgezeichneter Route.</p></li>
     <li><h3>Sofort Zeit bekommen</h3><p>Die Minuten landen direkt im Guthaben. Eltern müssen nichts freigeben. Sie sehen, was ihr Kind beigetragen hat, und können es ansprechen, wenn etwas noch nicht passt.</p></li>
   </ol>
+</section>
+
+<section id="app-ansichten">
+  <h2>So sieht’s aus</h2>
+  <p class="lead">Von der Aufgabe bis zu den gutgeschriebenen Minuten, aus Sicht von Kind und Eltern.</p>
+  <ul class="shots" tabindex="0" aria-label="Ansichten der App">
+    <li><img src="screens/kind-start.png" width="780" height="1688" loading="lazy" alt="Startseite des Kindes: 37 Minuten verfügbar, heute 25 Minuten verdient, darunter Aufgaben wie Geschirrspüler ausräumen für 10 Minuten."><h3>Guthaben im Blick</h3><p>Das Kind sieht, wie viel Zeit noch da ist und womit es mehr verdienen kann.</p></li>
+    <li><img src="screens/aufgabe.png" width="780" height="1688" loading="lazy" alt="Aufgabe Geschirrspüler ausräumen: 10 Minuten Belohnung, Vorher- und Nachher-Foto, Knopf «Ich mach’s»."><h3>Aufgabe aussuchen</h3><p>Minuten, Zeit und Nachweis stehen fest, bevor das Kind sich entscheidet.</p></li>
+    <li><img src="screens/belohnung.png" width="780" height="1688" loading="lazy" alt="Belohnung: plus 10 Minuten, direkt gutgeschrieben, jetzt 47 Minuten, mit Vorher- und Nachher-Bild."><h3>Minuten sofort da</h3><p>Nach dem Nachher-Foto wird die Zeit direkt gutgeschrieben.</p></li>
+    <li><img src="screens/eltern-start.png" width="780" height="1688" loading="lazy" alt="Startseite der Eltern: Familie Müller mit Mia und Noah, ihren Guthaben und den letzten Aktivitäten."><h3>Überblick für Eltern</h3><p>Guthaben aller Kinder und was gerade erledigt wurde.</p></li>
+  </ul>
+  <p class="small">Nachgestellte Ansichten mit einer Beispielfamilie. In der Beta können Details abweichen.</p>
 </section>
 
 <section id="eltern-kinder">
